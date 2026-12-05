@@ -1,0 +1,16 @@
+! Pythia 8 shower and hadronization card for MadGraph5 LHE input.
+! The sitting is some what similar to altas production for parton shower.
+
+! Diffractive & Beam Remnant Settings
+BeamRemnants:unresolvedHadron = 1
+Diffraction:hardDiffSide = 1		!0 = both side, 1 = A side, 2 = C side
+TimeShower:QEDshowerByQ	= off
+SpaceShower:QEDshowerByQ = off
+	
+! Don't change these
+PartonLevel:MPI	= off
+Diffraction:sampleType	= 3
+TimeShower:QEDshowerByL	= on
+TimeShower:QEDshowerByGamma = on
+SpaceShower:QEDshowerByL = on
+

@@ -1,0 +1,29 @@
+! Photon-induced top-quark pair production.
+! The sitting is some what similar to altas production.
+
+Beams:idA = 2212			! first beam p = 2212
+Beams:idB = 2212			! second beam p = 2212
+Beams:eCM = 13000.			! CM energy of collision
+
+! Elastic photon emission from Beam A
+PDF:beamA2gamma = on			! Allow the beamA to emit a photon
+
+! Hard process: gamma + g -> t tbar
+Top:ggm2ttbar = on
+
+!BeamRemnants:unresolvedHadron = 1	! Keep the proton intact
+!Diffraction:hardDiffSide = 1		! govern Pomeron diffraction
+!Diffraction:sampleType = 3		! govern Pomeron diffraction
+
+! keep initial state lepton and photon QED showers
+TimeShower:QEDshowerByQ = off
+SpaceShower:QEDshowerByQ = off
+
+! Turn MPI = off to keep the underlying event clean
+PartonLevel:MPI = off
+
+! Keep quark QED showers = on so top quarks and jets radiate photons
+TimeShower:QEDshowerByL = on
+TimeShower:QEDshowerByGamma = on
+SpaceShower:QEDshowerByL = on
+

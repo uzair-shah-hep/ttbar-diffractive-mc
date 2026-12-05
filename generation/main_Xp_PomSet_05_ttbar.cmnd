@@ -1,0 +1,26 @@
+! Pomeron-induced diffractive top-quark pair production.
+! The sitting is some what similar to altas production.
+
+Beams:idA = 2212			! first beam p = 2212
+Beams:idB = 2212			! second beam p = 2212
+Beams:eCM = 13000.			! CM energy of collision
+
+! Diffractive settings
+Diffraction:doHard = on
+PDF:PomSet = 5
+SigmaDiffractive:PomFlux = 7
+Diffraction:hardDiffSide = 1		! Force Pomeron emission from Side 1
+Diffraction:sampleType = 3
+BeamRemnants:unresolvedHadron = 1"	! Keep the proton intact
+
+! Shower and MPI settings
+PartonLevel:ISR = off
+PartonLevel:FSR = off
+PartonLevel:MPI = off
+PartonLevel:all = on
+
+! Hard ttbar production channels
+Top:gg2ttbar = on
+Top:qqbar2ttbar = on
+Top:ffbar2ttbar(s:gmZ) = on
+

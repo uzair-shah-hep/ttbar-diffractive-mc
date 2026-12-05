@@ -1,0 +1,48 @@
+# ==============================================================================
+# MadGraph5_aMC@NLO Control Card: Dileptoic Photon-Induced ttbar Production
+# Process: p + p -> p + gamma p -> p + t tbar + X
+# ==============================================================================
+import model sm
+
+define p = g u c d s u~ c~ d~ s~
+define j = g u c d s u~ c~ d~ s~
+define l = e+ e- mu+ mu- ta+ ta-
+define vl = ve ve~ vm vm~ vt vt~
+
+generate a p > t t~, (t > w+ b, w+ > l vl), (t~ > w- b~, w- > l vl)
+
+# Output
+output output/semiElastic -f
+launch output/semiElastic
+
+# Set core run parameters
+set nevents 100000
+set lhe_version 3.0
+set cut_decays F
+
+# Beam setup: Beam 1 = Photon from proton (lpp1=2), Beam 2 = Proton (lpp2=1)
+set lpp1 2
+set lpp2 1
+
+# Explicitly assign separate PDFs for each beam:
+# Beam 1 (Photon) uses Equivalent Photon Approximation (edff)
+# Beam 2 (Proton) uses LHAPDF (NNPDF30_nlo_as_0118_hessian)
+set pdlabel1 edff
+set pdlabel2 lhapdf
+set lhaid 303000
+
+# Fixed scale configuration (m_top = 172.5 GeV)
+set fixed_ren_scale True
+set fixed_fac_scale True
+set scale 172.5
+set dsqrt_q2fact1 172.5
+set dsqrt_q2fact2 172.5
+
+# Scale & PDF Systematic Variations
+set use_syst True
+set sys_scalefact 0.5,1.,2.
+
+# PDF variations for Beam 2 (Proton)
+set sys_pdf 303000,93300,266000,265000,303200,27400,27100,14000,14400,304400,304200,331500,331700,14200,14300,14100,13100,25200
+
+done

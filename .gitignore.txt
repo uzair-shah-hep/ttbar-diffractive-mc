@@ -1,0 +1,45 @@
+# ==============================================================================
+# Excludes compiled binaries, temporary build files, HepMC/LHE streams, ROOT trees, and output plots.
+# ==============================================================================
+
+# Compiled Executables & Build Directories
+build/
+bin/
+*.o
+*.so
+*.d
+*.a
+*.exe
+Makefile.user
+
+# Intermediate Data Streams & Event Records
+*.lhe
+*.hepmc
+*.hepmc3
+*.fifo
+*.dat
+*.log
+
+# ROOT Files & Tree Collections
+*.root
+*.root.bak
+
+# Output Directories & Generated Visualizations
+output/
+comparison_plots/
+comparison_plots_2d/
+plots/
+fig/
+
+# Python Cache & Environment Directories
+__pycache__/
+*.pyc
+.venv/
+env/
+
+# System & Editor Temporary Files
+.DS_Store
+.idea/
+.vscode/
+*~
+*.swp
